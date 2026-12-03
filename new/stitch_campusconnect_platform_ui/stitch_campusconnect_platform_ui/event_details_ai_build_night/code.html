@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Build Night — CampusConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6D5EF8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#5543DF',
+        'primary-container': '#F3EEFF',
+        'on-primary-container': '#3C22C7',
+        'background': '#F8FAFC',
+        'on-background': '#111827',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'on-surface-variant': '#475569',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'success': '#10B981',
+        'on-success': '#393939',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'coral': '#F97360',
+        'on-coral': '#343434',
+        'coral-container': '#FFF1F0',
+        'on-coral-container': '#9A2516',
+        'disabled-bg': '#E2E8F0',
+        'disabled-text': '#475569',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-md md:px-xl py-md flex flex-wrap items-center justify-between gap-md">
+        <!-- Left: Logo -->
+        <a href="../explore-events/ExploreEvents.html" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tracking-tight">CampusConnect</span>
+        </a>
+
+        <!-- Middle: Navigation Links -->
+        <nav aria-label="Primary" class="flex items-center gap-lg order-3 md:order-2 w-full md:w-auto justify-start md:justify-center border-t md:border-t-0 border-outline-variant pt-sm md:pt-0">
+          <a href="../explore-events/ExploreEvents.html" class="font-label text-label-lg text-primary border-b-2 border-primary pb-xs transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Explore Events</span>
+          </a>
+          <a href="../my-registrations/RegistrationConfirmation.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface border-b-2 border-transparent pb-xs transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">My Registrations</span>
+          </a>
+        </nav>
+
+        <!-- Right: User Avatar & Student Email Pill -->
+        <div data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-sm px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label text-label-md order-2 md:order-3">
+          <span class="w-6 h-6 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>
+          </span>
+          <span data-design-text-token="label-md">student1@campus.edu</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-md md:px-xl py-xl md:py-2xl flex flex-col gap-lg">
+
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-on-surface-variant">
+        <a href="../explore-events/ExploreEvents.html" class="font-label text-label-md hover:text-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Explore Events</span>
+        </a>
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface" aria-current="page">AI Build Night</span>
+      </nav>
+
+      <!-- Event Details Card -->
+      <article class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm">
+        <div class="h-56 md:h-72 bg-primary-container overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD7BEyVSbZhHpndUZhHKf4brZNnzx_wOwInqlZZzc7i4zo7A1WxkCcrXG6NpXz0kfvde0PGbM154JKXP6PFUIcA7zUhQ5z3XFivrGZqSsYZKXKjMXP08G-dqd_uvJG5tRShfwUOtqzZmBUpDuPv8GHEE5f-7niJXIfFzQCw_88da8pEhTsoiBcHAic03rX2DTTA0rbQBsxpKrO-Y8lCeXODjmjxxswioRMSUmsF6FP9xs1IlfYpQ7lHbkOsAs5k" alt="Students collaborating at AI Build Night" class="w-full h-full object-cover">
+        </div>
+
+        <div class="p-lg md:p-xl flex flex-col gap-lg">
+          <!-- Title -->
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            AI Build Night
+          </h1>
+
+          <!-- Key Facts Badges in a Row -->
+          <div class="flex flex-wrap items-center gap-sm">
+            <span class="inline-flex items-center gap-xs px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label text-label-md">
+              <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">calendar_today</span>
+              <span data-design-text-token="label-md" class="tabular-nums">12 Nov</span>
+            </span>
+
+            <span class="inline-flex items-center gap-xs px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label text-label-md">
+              <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">schedule</span>
+              <span data-design-text-token="label-md" class="tabular-nums">5:00 PM</span>
+            </span>
+
+            <span class="inline-flex items-center gap-xs px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label text-label-md">
+              <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-md">Main Campus</span>
+            </span>
+
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_seat</span>
+              <span data-design-text-token="label-md" class="tabular-nums">8 seats left</span>
+            </span>
+          </div>
+
+          <!-- Description Paragraph -->
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            Join fellow builders, designers, and researchers for an evening of rapid prototyping with modern AI models. Bring your laptop and an idea—we will provide starter API credits, mentor office hours, dinner, and lightning demos at 8:30 PM.
+          </p>
+
+          <!-- Divider -->
+          <hr class="border-outline-variant">
+
+          <!-- Primary CTA Button with 3 States -->
+          <section aria-label="Registration action states" class="flex flex-col gap-md">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+              Registration CTA States
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-md items-start">
+              <!-- State A: Default -->
+              <div class="p-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">State A · Default</span>
+                <!-- COMPONENT: button-primary -->
+                <a data-component-id="button-primary" data-component-type="button" data-component-variant="primary" href="../my-registrations/RegistrationConfirmation.html" class="w-full inline-flex items-center justify-center gap-sm px-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Register Now</span>
+                </a>
+              </div>
+
+              <!-- State B: Event Full -->
+              <div class="p-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">State B · Event Full</span>
+                <!-- COMPONENT: button-primary-disabled -->
+                <button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="w-full inline-flex items-center justify-center gap-sm px-lg py-3 rounded bg-disabled-bg text-disabled-text font-label text-label-lg cursor-not-allowed">
+                  <span data-design-text-token="label-lg">Event Full</span>
+                </button>
+                <div class="flex items-center">
+                  <!-- COMPONENT: badge-error -->
+                  <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-xs px-3 py-1 rounded-full bg-coral-container text-on-coral-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">error</span>
+                    <span data-design-text-token="label-sm">Registration is full</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- State C: Already Registered -->
+              <div class="p-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">State C · Already Registered</span>
+                <!-- COMPONENT: button-secondary-success -->
+                <button data-component-id="button-secondary-success" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-3 rounded ring-2 ring-inset ring-success bg-success-container text-on-success-container font-label text-label-lg hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+                  <span data-design-text-token="label-lg">Registered</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </article>
+    </main>
+  </div>
+
+
+</body></html>
